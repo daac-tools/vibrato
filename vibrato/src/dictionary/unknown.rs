@@ -122,15 +122,14 @@ impl UnkHandler {
     {
         let start = self.offsets[usize::from_u32(cinfo.base_id())];
         let end = self.offsets[usize::from_u32(cinfo.base_id()) + 1];
-        for word_id in start..end {
-            let e = &self.entries[word_id];
+        for (i, e) in self.entries[start..end].iter().enumerate() {
             f(UnkWord {
                 start_char,
                 end_char,
                 left_id: e.left_id,
                 right_id: e.right_id,
                 word_cost: e.word_cost,
-                word_id: word_id as u16,
+                word_id: (start + i) as u16,
             });
         }
         f
@@ -156,8 +155,7 @@ impl UnkHandler {
         if cinfo.group() || end_char - start_char <= usize::from(cinfo.length()).min(groupable) {
             let start = self.offsets[usize::from_u32(cinfo.base_id())];
             let end = self.offsets[usize::from_u32(cinfo.base_id()) + 1];
-            'a: for word_id in start..end {
-                let e = &self.entries[word_id];
+            'a: for (offset, e) in self.entries[start..end].iter().enumerate() {
                 let unk_features = utils::parse_csv_row(&e.feature);
                 for (i, unk_feature) in unk_features.iter().enumerate() {
                     if unk_feature != "*" && (features.get(i) != Some(unk_feature)) {
@@ -166,7 +164,7 @@ impl UnkHandler {
                 }
                 return Some(WordIdx::new(
                     LexType::Unknown,
-                    u32::try_from(word_id).unwrap(),
+                    u32::try_from(start + offset).unwrap(),
                 ));
             }
         }
