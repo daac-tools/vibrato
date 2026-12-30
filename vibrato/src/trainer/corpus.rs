@@ -106,7 +106,13 @@ impl Corpus {
                         sentence.set_sentence(input);
                         examples.push(Example { sentence, tokens });
                     }
-                    tokens = vec![];
+                    #[allow(
+                        clippy::new_instead_of_clear,
+                        reason = "tokens may have moved into Example"
+                    )]
+                    {
+                        tokens = vec![];
+                    }
                 }
                 _ => {
                     return Err(VibratoError::invalid_format(

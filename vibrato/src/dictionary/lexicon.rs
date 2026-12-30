@@ -205,7 +205,13 @@ impl Lexicon {
                         feature,
                     });
                 }
-                surface = String::new();
+                #[allow(
+                    clippy::new_instead_of_clear,
+                    reason = "surface may have moved into RawWordEntry"
+                )]
+                {
+                    surface = String::new();
+                }
                 field_cnt = 0;
                 record_end_pos = 0;
             } else {
