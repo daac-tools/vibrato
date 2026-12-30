@@ -102,16 +102,10 @@ impl Corpus {
                     for token in &tokens {
                         input.push_str(token.surface());
                     }
+                    let tokens = std::mem::take(&mut tokens);
                     if !input.is_empty() {
                         sentence.set_sentence(input);
                         examples.push(Example { sentence, tokens });
-                    }
-                    #[allow(
-                        clippy::new_instead_of_clear,
-                        reason = "tokens may have moved into Example"
-                    )]
-                    {
-                        tokens = vec![];
                     }
                 }
                 _ => {

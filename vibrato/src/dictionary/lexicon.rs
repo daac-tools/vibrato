@@ -200,17 +200,10 @@ impl Lexicon {
                     );
                 } else {
                     entries.push(RawWordEntry {
-                        surface,
+                        surface: std::mem::take(&mut surface),
                         param: WordParam::new(left_id, right_id, word_cost),
                         feature,
                     });
-                }
-                #[allow(
-                    clippy::new_instead_of_clear,
-                    reason = "surface may have moved into RawWordEntry"
-                )]
-                {
-                    surface = String::new();
                 }
                 field_cnt = 0;
                 record_end_pos = 0;
