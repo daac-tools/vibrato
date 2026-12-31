@@ -102,11 +102,11 @@ impl Corpus {
                     for token in &tokens {
                         input.push_str(token.surface());
                     }
+                    let tokens = std::mem::take(&mut tokens);
                     if !input.is_empty() {
                         sentence.set_sentence(input);
                         examples.push(Example { sentence, tokens });
                     }
-                    tokens = vec![];
                 }
                 _ => {
                     return Err(VibratoError::invalid_format(

@@ -200,12 +200,11 @@ impl Lexicon {
                     );
                 } else {
                     entries.push(RawWordEntry {
-                        surface,
+                        surface: std::mem::take(&mut surface),
                         param: WordParam::new(left_id, right_id, word_cost),
                         feature,
                     });
                 }
-                surface = String::new();
                 field_cnt = 0;
                 record_end_pos = 0;
             } else {
